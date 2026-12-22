@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///optistore.db"
     allowed_roots: list[Path] = []
     cors_origins: list[str] = []
-    embedding_model: str = "intfloat/multilingual-e5-small"
+    embedding_model: str = "ibm-granite/granite-embedding-107m-multilingual"
 
 
 @lru_cache

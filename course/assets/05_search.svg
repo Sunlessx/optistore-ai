@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" font-family="Helvetica, Arial, sans-serif">
+  <rect width="880" height="330" rx="8" fill="#ffffff"/>
+  <g font-size="13" font-weight="bold" fill="#666666"><text x="30" y="38">ONCE PER FILE, DURING THE SCAN</text><text x="30" y="218">AT EACH QUESTION</text></g>
+  <g stroke-width="1.5" fill="#ffffff" stroke="#b5b5b5">
+    <rect x="30" y="54" width="120" height="66" rx="8"/><rect x="200" y="54" width="120" height="66" rx="8"/>
+    <rect x="370" y="54" width="120" height="66" rx="8" fill="#eef4fd" stroke="#257de0"/>
+    <rect x="540" y="54" width="130" height="66" rx="8"/><rect x="720" y="54" width="130" height="66" rx="8"/>
+    <rect x="30" y="234" width="120" height="66" rx="8"/>
+    <rect x="370" y="234" width="120" height="66" rx="8" fill="#eef4fd" stroke="#257de0"/>
+    <rect x="540" y="234" width="130" height="66" rx="8"/><rect x="720" y="234" width="130" height="66" rx="8"/>
+  </g>
+  <g font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">
+    <text x="90" y="83">Text</text><text x="260" y="83">Chunks</text><text x="430" y="83">Model</text><text x="605" y="83">Database</text><text x="785" y="83">Index</text>
+    <text x="90" y="263">Question</text><text x="430" y="263">Same model</text><text x="605" y="263">Nearest</text><text x="785" y="263">Best files</text>
+  </g>
+  <g font-size="12" fill="#666666" text-anchor="middle">
+    <text x="90" y="103">one document</text><text x="260" y="103">500 characters</text><text x="430" y="103">text → 384 numbers</text><text x="605" y="103">source of truth</text><text x="785" y="103">FAISS, in memory</text>
+    <text x="90" y="283">what you type</text><text x="430" y="283">text → 384 numbers</text><text x="605" y="283">50 closest chunks</text><text x="785" y="283">10, one passage each</text>
+    <text x="695" y="182">search</text>
+  </g>
+  <g stroke="#777777" stroke-width="1.5" fill="none">
+    <path d="M150 87H194M320 87H364M490 87H534M670 87H714M150 267H364M490 267H534M670 267H714"/>
+    <path d="M785 120V188H605V228" stroke="#257de0"/>
+    <path d="M188 82L196 87L188 92M358 82L366 87L358 92M528 82L536 87L528 92M708 82L716 87L708 92M358 262L366 267L358 272M528 262L536 267L528 272M708 262L716 267L708 272"/>
+    <path d="M600 222L605 230L610 222" stroke="#257de0"/>
+  </g>
+</svg>

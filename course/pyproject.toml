@@ -11,6 +11,7 @@ dependencies = [
     "fpdf2>=2.8",
     "httpx2>=2.0",
     "ipykernel>=6.29",
+    "ipywidgets>=8.1",
     "jupyterlab>=4.3",
     "matplotlib>=3.9",
     "nbclient>=0.10",
@@ -22,8 +23,9 @@ dependencies = [
     "python-docx>=1.1",
     "ruff>=0.9",
     "scikit-learn>=1.5",
-    "sentence-transformers>=3.3",
+    "sentence-transformers>=6.0",
     "sqlalchemy>=2.0",
+    "torch>=2.5",
     "uvicorn[standard]>=0.30",
 ]
 
@@ -38,3 +40,19 @@ packages = ["coursekit"]
 line-length = 110
 target-version = "py312"
 extend-exclude = ["notebooks", "solutions", "reference", "my_project", ".state"]
+
+[tool.ruff.lint]
+# The course tools must survive anything a half-finished exercise can raise.
+ignore = ["BLE001", "N801", "PLW1510", "PYI034", "S112"]
+
+[tool.ruff.format]
+exclude = ["authoring/lesson_*.py"]  # long texts are easier to read as they are
+
+# On Linux, the normal torch brings several GB for graphics cards. We only need the CPU version.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

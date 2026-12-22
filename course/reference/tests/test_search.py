@@ -140,6 +140,27 @@ def test_missing_files_leave_the_results(session, location, search, folder):
     assert "plan.md" not in {hit.file.key for hit in search.search(session, "plan cold files")}
 
 
+def test_the_best_passage_is_shown(session, location, search, folder):
+    text = "The weather was nice.\n\n" * 60 + "The code of the safe is 4271."
+    (folder / "diary.txt").write_text(text, encoding="utf-8")
+    scan(session, location, search)
+
+    hit = search.search(session, "code safe")[0]
+
+    assert hit.file.key == "diary.txt"
+    assert "4271" in hit.passage
+
+
+def test_vectors_of_another_model_are_ignored(session, location, search):
+    scan(session, location, search)
+
+    other = SearchService(HashingEmbedder(dimension=64))
+    other.refresh(session)
+
+    assert other.search(session, "budget") == []
+    assert other.count_waiting(session) == 3
+
+
 def test_a_new_process_finds_the_saved_vectors(session, location, search):
     scan(session, location, search)
 

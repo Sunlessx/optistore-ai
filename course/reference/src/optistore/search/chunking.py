@@ -14,7 +14,7 @@ class Chunk:
     start: int
 
 
-def chunk_text(text: str, max_chars: int = 1000, overlap: int = 150) -> list[Chunk]:
+def chunk_text(text: str, max_chars: int = 500, overlap: int = 100) -> list[Chunk]:
     """Cut ``text`` into chunks. Each one repeats the end of the one before."""
     if not 0 <= overlap < max_chars // 2:
         raise ValueError("overlap must be between 0 and half of max_chars")

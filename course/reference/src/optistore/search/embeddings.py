@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 
 import numpy as np
 
-DEFAULT_MODEL = "intfloat/multilingual-e5-small"
+DEFAULT_MODEL = "ibm-granite/granite-embedding-107m-multilingual"
 
 
 def normalize(vectors: np.ndarray) -> np.ndarray:
@@ -50,16 +50,18 @@ class HashingEmbedder(Embedder):
 
 
 class SentenceTransformerEmbedder(Embedder):
-    """A neural network that understands about 100 languages."""
+    """A neural network that places texts with the same meaning close together."""
 
     def __init__(self, model_name: str = DEFAULT_MODEL) -> None:
         # Imported here because it takes several seconds, and tests never need it.
         from sentence_transformers import SentenceTransformer
 
         self.name = model_name
-        self._model = SentenceTransformer(model_name, device="cpu")
-        self.dimension = self._model.get_sentence_embedding_dimension()
-        # The E5 family was trained with these two words in front of every text.
+        self._model = SentenceTransformer(
+            model_name, device="cpu", model_kwargs={"dtype": "float32"}
+        )
+        self.dimension = self._model.get_embedding_dimension()
+        # Models of the E5 family were trained with these words in front of every text.
         is_e5 = "e5" in model_name.lower()
         self._query_prefix = "query: " if is_e5 else ""
         self._passage_prefix = "passage: " if is_e5 else ""

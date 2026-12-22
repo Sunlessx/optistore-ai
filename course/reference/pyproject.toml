@@ -12,8 +12,9 @@ dependencies = [
     "pydantic-settings>=2.7",
     "pypdf>=5.0",
     "python-docx>=1.1",
-    "sentence-transformers>=3.3",
+    "sentence-transformers>=6.0",
     "sqlalchemy>=2.0",
+    "torch>=2.5",
     "uvicorn[standard]>=0.30",
 ]
 
@@ -43,3 +44,12 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+
+# On Linux, the normal torch brings several GB for graphics cards. We only need the CPU version.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

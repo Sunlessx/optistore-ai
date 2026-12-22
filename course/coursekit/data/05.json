@@ -1,0 +1,103 @@
+{
+  "title": "Embeddings and semantic search",
+  "uses": [
+    "matplotlib"
+  ],
+  "exercises": [
+    "2.1",
+    "2.2",
+    "5.1",
+    "6.1",
+    "7.1",
+    "7.2",
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.5",
+    "10.1",
+    "quiz"
+  ],
+  "files": [
+    "src/optistore/search/__init__.py",
+    "src/optistore/search/chunking.py",
+    "src/optistore/search/index.py",
+    "src/optistore/search/embeddings.py",
+    "src/optistore/db/models.py",
+    "migrations/versions/0002_text_chunks.py",
+    "src/optistore/search/service.py",
+    "src/optistore/services.py",
+    "tests/test_search.py",
+    "src/optistore/api/deps.py",
+    "src/optistore/api/schemas.py",
+    "src/optistore/api/routes/scans.py",
+    "src/optistore/api/routes/search.py",
+    "src/optistore/api/main.py",
+    "tests/test_api.py"
+  ],
+  "quiz": {
+    "q1": {
+      "answer": "B",
+      "why": "Each model has its own range. For one of them, unrelated texts already had 0.7.",
+      "wrong": {
+        "A": "Look at the ranges in the table of section 5.",
+        "C": "A similarity is not a probability."
+      }
+    },
+    "q2": {
+      "answer": "B",
+      "why": "Two models are two different maps. The same position means something else.",
+      "wrong": {
+        "A": "Even with the same dimension, the numbers mean different things.",
+        "C": "Normalising changes the length, not the map."
+      }
+    },
+    "q3": {
+      "answer": "B",
+      "why": "You saw both: the end was ignored in silence, and the similarity went down with the length.",
+      "wrong": {
+        "A": "Chunks take *more* space, because of the overlap and the vectors.",
+        "C": "FAISS never sees the text, only numbers."
+      }
+    },
+    "q4": {
+      "answer": "A",
+      "why": "Same subject, opposite meaning. Negations and numbers change the vector very little.",
+      "wrong": {
+        "B": "Different subjects are well separated.",
+        "C": "Different subjects are well separated."
+      }
+    },
+    "q5": {
+      "answer": "A",
+      "why": "Measure first. The simple solution is enough, and it is exact.",
+      "wrong": {
+        "B": "It adds settings and missed results, to save milliseconds nobody notices.",
+        "C": "A lot of work and money for no benefit at this size."
+      }
+    },
+    "q6": {
+      "answer": "B",
+      "why": "One question of difference can be luck.",
+      "wrong": {
+        "A": "Change one question and the order may change.",
+        "C": "It depends on how hard the questions are."
+      }
+    },
+    "q7": {
+      "answer": "B",
+      "why": "The tests check our code. The quality of the model is checked by an evaluation.",
+      "wrong": {
+        "A": "It knows nothing about meaning.",
+        "C": "It can, but every run would be slow and need a big download."
+      }
+    },
+    "q8": {
+      "answer": "A",
+      "why": "An exact code has no meaning. Good engines combine both, and we will do it later.",
+      "wrong": {
+        "B": "For the model, all the invoice numbers look alike.",
+        "C": "They fail on opposite kinds of questions."
+      }
+    }
+  }
+}

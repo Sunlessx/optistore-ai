@@ -14,7 +14,7 @@ from coursekit.display import box
 from coursekit.progress import record
 
 
-class check:  # noqa: N801 - reads like a keyword: `with check("1.1", "..."):`
+class check:  # reads like a keyword: `with check("1.1", "..."):`
     """Run the asserts of an exercise and say clearly what happened."""
 
     def __init__(self, exercise: str, title: str) -> None:

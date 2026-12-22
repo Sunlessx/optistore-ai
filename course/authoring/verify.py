@@ -34,10 +34,12 @@ def run(folder: str, name: str, work: Path) -> nbformat.NotebookNode:
         "OPTISTORE_PROJECT": str(work / "my_project"),
         "PYTHONPATH": str(COURSE),
         "PYDEVD_DISABLE_FILE_VALIDATION": "1",
+        "HF_HUB_DISABLE_PROGRESS_BARS": "1",
+        "TQDM_DISABLE": "1",
     }
     output = work / "output.ipynb"
     command = [sys.executable, __file__, "--worker", folder, name, str(output)]
-    result = subprocess.run(command, env=environment, capture_output=True, text=True)
+    result = subprocess.run(command, env=environment, capture_output=True, text=True, check=False)
     if result.returncode:
         raise RuntimeError(result.stderr)
     return nbformat.read(output, as_version=4)
@@ -118,14 +120,20 @@ def solve(name: str, work: Path) -> list[str]:
     failed = [exercise for exercise in exercises_of(number) if not progress_of(work, number).get(exercise)]
     if failed:
         problems.append(f"{name}: solved but not accepted: {failed}")
-    print(f"{name}: solution ran in {time.time() - started:.0f}s, not accepted: {failed or 'none'}", flush=True)
+    print(
+        f"{name}: solution ran in {time.time() - started:.0f}s, not accepted: {failed or 'none'}", flush=True
+    )
     save_checkpoint(number, work)
     hide_paths(notebook, work)
     nbformat.write(notebook, COURSE / "solutions" / name)
 
     for tool in (["pytest", "-q"], ["ruff", "check", "."], ["ruff", "format", "--check", "."]):
         result = subprocess.run(
-            [sys.executable, "-m", *tool], cwd=work / "my_project", capture_output=True, text=True
+            [sys.executable, "-m", *tool],
+            cwd=work / "my_project",
+            capture_output=True,
+            text=True,
+            check=False,
         )
         print(f"    {name[:2]} {' '.join(tool)}: {(result.stdout.strip().splitlines() or ['(silent)'])[-1]}")
         if result.returncode:
@@ -156,20 +164,20 @@ def main() -> int:
     problems: list[str] = []
     base = Path(tempfile.mkdtemp(prefix="course-"))
 
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        untouched = []
-        for name in chosen:
-            work, copy = base / f"solved-{name[:2]}", base / f"untouched-{name[:2]}"
-            restore_checkpoint(f"{int(name[:2]) - 1:02d}", work)
-            shutil.copytree(work, copy)
-            earlier = base / f"solved-{int(name[:2]) - 1:02d}" / "state" / "progress.json"
-            if earlier.exists():
-                shutil.copy(earlier, work / "state")
-            if not quick:
-                untouched.append(pool.submit(leave_untouched, name, copy))
-            problems += solve(name, work)  # one after the other: each builds on the previous one
-        for result in untouched:
-            problems += result.result()
+    copies = {}
+    for name in chosen:  # one after the other: each builds on the previous one
+        work, copies[name] = base / f"solved-{name[:2]}", base / f"untouched-{name[:2]}"
+        restore_checkpoint(f"{int(name[:2]) - 1:02d}", work)
+        shutil.copytree(work, copies[name])
+        earlier = base / f"solved-{int(name[:2]) - 1:02d}" / "state" / "progress.json"
+        if earlier.exists():
+            shutil.copy(earlier, work / "state")
+        problems += solve(name, work)
+
+    if not quick:  # afterwards, so that they do not disturb the time measurements above
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for result in pool.map(leave_untouched, copies.keys(), copies.values()):
+                problems += result
 
     if len(chosen) == len(names):
         built = project_files(base / f"solved-{names[-1][:2]}" / "my_project")
