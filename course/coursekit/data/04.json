@@ -1,0 +1,97 @@
+{
+  "title": "The web API with FastAPI",
+  "uses": [
+    "matplotlib"
+  ],
+  "exercises": [
+    "1.1",
+    "3.1",
+    "7.1",
+    "8.1",
+    "8.2",
+    "8.3",
+    "9.1",
+    "10.1",
+    "quiz"
+  ],
+  "files": [
+    "src/optistore/config.py",
+    ".env.example",
+    "src/optistore/api/__init__.py",
+    "src/optistore/api/schemas.py",
+    "src/optistore/api/deps.py",
+    "src/optistore/api/routes/__init__.py",
+    "src/optistore/api/routes/health.py",
+    "src/optistore/api/routes/locations.py",
+    "src/optistore/api/routes/scans.py",
+    "src/optistore/api/routes/files.py",
+    "src/optistore/api/main.py",
+    "tests/test_api.py"
+  ],
+  "quiz": {
+    "q1": {
+      "answer": "B",
+      "why": "A normal session waits in a blocking way. In an async route it would freeze everybody.",
+      "wrong": {
+        "A": "Look at the first bar of the chart in section 6.",
+        "C": "Ten requests took ten times longer in one case."
+      }
+    },
+    "q2": {
+      "answer": "B",
+      "why": "401 means \"I don't know who you are\". 403 means \"I know, and it's no\".",
+      "wrong": {
+        "A": "The key is right, so we know who it is.",
+        "C": "500 means that our own code crashed."
+      }
+    },
+    "q3": {
+      "answer": "A",
+      "why": "The output model works as a filter: only the declared fields go out.",
+      "wrong": {
+        "B": "FastAPI works without it, and then sends everything.",
+        "C": "It doesn't touch the database."
+      }
+    },
+    "q4": {
+      "answer": "B",
+      "why": "The function receives what it needs, so a test can give it something else.",
+      "wrong": {
+        "A": "The word *dependency* has two meanings. Here it is what a function needs, not a package.",
+        "C": "Unrelated."
+      }
+    },
+    "q5": {
+      "answer": "A",
+      "why": "The client then asks for the state of the scan until it is done.",
+      "wrong": {
+        "B": "That would be 201. A scan was created too, but the important message is \"not finished yet\".",
+        "C": "Failures start with 4 or 5."
+      }
+    },
+    "q6": {
+      "answer": "A",
+      "why": "Add a unique column, like the id, at the end of the ORDER BY.",
+      "wrong": {
+        "B": "The database may return equal rows in any order. That's allowed.",
+        "C": "The size of the page doesn't matter."
+      }
+    },
+    "q7": {
+      "answer": "B",
+      "why": "Only browsers apply it. A script ignores it completely, so you still need a key.",
+      "wrong": {
+        "A": "A Python script doesn't look at CORS at all.",
+        "C": "That is the job of parameters in queries."
+      }
+    },
+    "q8": {
+      "answer": "C",
+      "why": "Security should be the default, not something to remember.",
+      "wrong": {
+        "A": "One day somebody forgets one, and nothing warns you.",
+        "B": "Anyone can call the API without your frontend."
+      }
+    }
+  }
+}

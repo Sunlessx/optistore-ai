@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" font-family="Helvetica, Arial, sans-serif">
+  <rect width="820" height="250" rx="8" fill="#ffffff"/>
+  <rect x="14" y="40" width="560" height="196" rx="10" fill="none" stroke="#b5b5b5" stroke-dasharray="6 5"/>
+  <text x="28" y="30" font-size="14" fill="#666666">your computer (works without internet)</text>
+  <text x="640" y="30" font-size="14" fill="#666666">GitHub</text>
+  <g font-size="15" fill="#191919" text-anchor="middle">
+    <g fill="#eef4fd" stroke="#257de0" stroke-width="1.5">
+      <rect x="30" y="80" width="140" height="70" rx="8"/><rect x="222" y="80" width="140" height="70" rx="8"/>
+      <rect x="414" y="80" width="146" height="70" rx="8"/>
+    </g>
+    <rect x="640" y="80" width="150" height="70" rx="8" fill="#eafaf6" stroke="#00b894" stroke-width="1.5"/>
+    <g font-weight="bold"><text x="100" y="112">working folder</text><text x="292" y="112">staging area</text><text x="487" y="112">local repository</text><text x="715" y="112">remote</text></g>
+    <g font-size="12" fill="#666666"><text x="100" y="133">the files you edit</text><text x="292" y="133">the next snapshot</text><text x="487" y="133">all your snapshots</text><text x="715" y="133">shared snapshots</text></g>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666666"/></marker></defs>
+  <g stroke="#666666" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M172 105H218"/><path d="M364 105H410"/><path d="M562 105H636"/><path d="M715 152V205H100V154"/>
+  </g>
+  <g font-size="13" font-family="Menlo, Consolas, monospace" fill="#191919" text-anchor="middle">
+    <text x="195" y="70">git add</text><text x="387" y="70">git commit</text><text x="613" y="70">git push</text>
+    <rect x="352" y="194" width="76" height="22" fill="#ffffff"/><text x="390" y="210">git pull</text>
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+{
+  "title": "The database: SQL, SQLAlchemy and Alembic",
+  "uses": [
+    "matplotlib"
+  ],
+  "exercises": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "3.1",
+    "4.1",
+    "7.1",
+    "8.1",
+    "9.1",
+    "10.1",
+    "10.2",
+    "11.1",
+    "quiz"
+  ],
+  "files": [
+    "src/optistore/db/__init__.py",
+    "src/optistore/db/models.py",
+    "src/optistore/db/session.py",
+    "src/optistore/db/reports.py",
+    "tests/conftest.py",
+    "tests/test_db.py",
+    "alembic.ini",
+    "migrations/env.py",
+    "migrations/script.py.mako",
+    "migrations/versions/0001_inventory.py",
+    "tests/test_migrations.py",
+    "src/optistore/storage/factory.py",
+    "src/optistore/inventory/scanner.py",
+    "src/optistore/services.py",
+    "tests/test_scanner.py",
+    "src/optistore/cli.py",
+    "tests/test_cli.py"
+  ],
+  "quiz": {
+    "q1": {
+      "answer": "B",
+      "why": "HAVING filters groups. WHERE runs before the groups exist.",
+      "wrong": {
+        "A": "WHERE runs before GROUP BY, so there is nothing to count yet.",
+        "C": "ORDER BY only sorts, it removes nothing."
+      }
+    },
+    "q2": {
+      "answer": "B",
+      "why": "Comparing with an unknown value is never true. Write IS NULL.",
+      "wrong": {
+        "A": "That needs `IS NULL`. Run the NULL demo of section 2 again.",
+        "C": "No error, and that makes it treacherous: just an empty result."
+      }
+    },
+    "q3": {
+      "answer": "A",
+      "why": "Code and data travel separately, so data can never become code.",
+      "wrong": {
+        "B": "There are ways around it, and names like O'Brien would break.",
+        "C": "HTTPS protects the trip, not what the server does with the text."
+      }
+    },
+    "q4": {
+      "answer": "B",
+      "why": "Every INSERT must update every index. Index what you search by.",
+      "wrong": {
+        "A": "Look at the insert times of section 5.",
+        "C": "You measured the difference in section 5."
+      }
+    },
+    "q5": {
+      "answer": "A",
+      "why": "One query for the list, then one per item. Eager loading makes it 2 queries.",
+      "wrong": {
+        "B": "An index makes each query faster, but there would still be 201 of them.",
+        "C": "It works on your laptop and becomes slow on a real server."
+      }
+    },
+    "q6": {
+      "answer": "B",
+      "why": "create_all never changes an existing table. The migration does.",
+      "wrong": {
+        "A": "Nothing changes a table by itself. Look at the start of section 9.",
+        "C": "The data is safe, but the program is broken."
+      }
+    },
+    "q7": {
+      "answer": "C",
+      "why": "It lets you simply retry after a crash.",
+      "wrong": {
+        "A": "Atomic means all or nothing.",
+        "B": "Normalised describes tables where each fact is written once."
+      }
+    },
+    "q8": {
+      "answer": "B",
+      "why": "A balance between safety and speed.",
+      "wrong": {
+        "A": "There is no such limit.",
+        "C": "One commit at the end is slightly faster, but you could lose everything."
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "title": "Foundations: from a script to a real project",
+  "uses": [
+    "matplotlib"
+  ],
+  "exercises": [
+    "5.1",
+    "5.2",
+    "6.1",
+    "8.1",
+    "8.2",
+    "9.1",
+    "9.2",
+    "10.1",
+    "11.1",
+    "12.1",
+    "13.1",
+    "14.1",
+    "quiz"
+  ],
+  "files": [
+    "pyproject.toml",
+    "src/optistore/__init__.py",
+    "src/optistore/units.py",
+    "src/optistore/stats.py",
+    "tests/test_units.py",
+    "tests/test_stats.py",
+    "src/optistore/cli.py",
+    "tests/test_cli.py",
+    ".github/workflows/ci.yml",
+    ".pre-commit-config.yaml",
+    ".gitignore",
+    "README.md"
+  ],
+  "quiz": {
+    "q1": {
+      "answer": "B",
+      "why": "Commit is local. `git push` is what sends commits to GitHub.",
+      "wrong": {
+        "A": "Commit sends nothing. Run section 12 again and look at the fake GitHub after the commit.",
+        "C": "Nothing goes to GitHub before `git push`."
+      }
+    },
+    "q2": {
+      "answer": "B",
+      "why": "It is a GitHub page about a branch: people review, CI checks, then someone merges.",
+      "wrong": {
+        "A": "That is `git pull`. The names are close, the ideas are not.",
+        "C": "That is a clone (on your computer) or a fork (on GitHub)."
+      }
+    },
+    "q3": {
+      "answer": "C",
+      "why": "Type hints are not checked at run time. Editors, type checkers and libraries like Pydantic use them.",
+      "wrong": {
+        "A": "Python never checks hints by itself. Look at `double(\"ha\")` in section 5.",
+        "B": "Python does no conversion. Pydantic can, in notebook 4."
+      }
+    },
+    "q4": {
+      "answer": "B",
+      "why": "It catches everything, so a mistake becomes a silent wrong result.",
+      "wrong": {
+        "A": "Speed is not the issue. Look at `size_of` in section 7: which bug stayed invisible?",
+        "C": "It works everywhere, which is part of the problem."
+      }
+    },
+    "q5": {
+      "answer": "B",
+      "why": "One pass over many items is exactly what generators are for.",
+      "wrong": {
+        "A": "The list would hold all 10 million at once. Look at the measure in section 8.",
+        "C": "You go through them once, so you never need to find them again."
+      }
+    },
+    "q6": {
+      "answer": "B",
+      "why": "Coverage says that lines ran, not that the results were checked well. Mutation testing measures that.",
+      "wrong": {
+        "A": "Tests show the presence of bugs, never their absence.",
+        "C": "The tests may miss important cases, as the planted bugs of section 9 showed."
+      }
+    },
+    "q7": {
+      "answer": "A",
+      "why": "`pyproject.toml` says what you accept, the lock file says exactly what you got.",
+      "wrong": {
+        "B": "Nothing is locked for people. The versions are.",
+        "C": "Never put passwords in a file that Git records."
+      }
+    },
+    "q8": {
+      "answer": "C",
+      "why": "It must be considered stolen. Change it first, clean up the history after.",
+      "wrong": {
+        "A": "The old commit still contains it, and anyone can read the history.",
+        "B": "Robots read public repositories within minutes. It may already have been copied."
+      }
+    }
+  }
+}

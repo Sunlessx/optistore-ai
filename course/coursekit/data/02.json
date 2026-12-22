@@ -1,0 +1,99 @@
+{
+  "title": "Storage, hashing and exact duplicates",
+  "uses": [
+    "matplotlib"
+  ],
+  "exercises": [
+    "2.1",
+    "3.1",
+    "3.2",
+    "4.1",
+    "5.1",
+    "6.1",
+    "7.1",
+    "7.2",
+    "7.3",
+    "8.1",
+    "quiz"
+  ],
+  "files": [
+    "src/optistore/storage/__init__.py",
+    "src/optistore/storage/base.py",
+    "src/optistore/storage/memory.py",
+    "src/optistore/storage/local.py",
+    "tests/test_storage.py",
+    "src/optistore/inventory/__init__.py",
+    "src/optistore/inventory/hashing.py",
+    "src/optistore/inventory/duplicates.py",
+    "src/optistore/inventory/quarantine.py",
+    "tests/test_inventory.py",
+    "src/optistore/inventory/extract.py",
+    "tests/test_extract.py"
+  ],
+  "quiz": {
+    "q1": {
+      "answer": "B",
+      "why": "The contract is checked at once, not in the middle of a scan.",
+      "wrong": {
+        "A": "Speed does not change.",
+        "C": "Unrelated. Look at the two versions of `Bucket` in section 1."
+      }
+    },
+    "q2": {
+      "answer": "A",
+      "why": "Texts are compared letter by letter, paths must be compared folder by folder.",
+      "wrong": {
+        "B": "Speed is not the problem, the wrong answer is.",
+        "C": "It runs everywhere, and is wrong everywhere."
+      }
+    },
+    "q3": {
+      "answer": "B",
+      "why": "One changed bit is enough to change the whole hash. It says nothing about how similar they are.",
+      "wrong": {
+        "A": "One comma of difference gives a completely different hash. Look at the avalanche demo.",
+        "C": "The hash depends on the content only, never on the name."
+      }
+    },
+    "q4": {
+      "answer": "C",
+      "why": "The size is free to know, reading the content is expensive.",
+      "wrong": {
+        "A": "The results are sorted later, by reclaimable bytes.",
+        "B": "SHA-256 needs only the bytes."
+      }
+    },
+    "q5": {
+      "answer": "B",
+      "why": "10 times the files, 10² = 100 times the work.",
+      "wrong": {
+        "A": "That would be O(n).",
+        "C": "Square the growth: 10 × 10."
+      }
+    },
+    "q6": {
+      "answer": "A",
+      "why": "A label without a file is harmless. A file without a label has lost its origin.",
+      "wrong": {
+        "B": "The order doesn't change the speed.",
+        "C": "There is no such rule. Imagine the power going out between the two steps."
+      }
+    },
+    "q7": {
+      "answer": "B",
+      "why": "Try the strict one first: its failure is useful information.",
+      "wrong": {
+        "A": "Speed is not the reason.",
+        "C": "Size is not the reason. Which of the two can tell you it is wrong?"
+      }
+    },
+    "q8": {
+      "answer": "B",
+      "why": "Like around a parser running on damaged files, with the error saved as data.",
+      "wrong": {
+        "A": "Almost. Section 7 shows a justified case.",
+        "C": "That hides your own bugs. Catch what you expect."
+      }
+    }
+  }
+}
